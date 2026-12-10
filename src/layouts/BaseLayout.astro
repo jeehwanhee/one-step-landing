@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+// Vercel Web Analytics (쿠키 없음). Vercel 대시보드 → Analytics 에서 Enable 해야 수집됩니다.
+import Analytics from '@vercel/analytics/astro';
 import { SITE, LINKS, OPERATOR, APP_INFO } from '../data/site.js';
 
 interface Props {
@@ -103,5 +105,6 @@ const appSchema = {
       <slot />
     </main>
     <SiteFooter />
+    <Analytics />
   </body>
 </html>
