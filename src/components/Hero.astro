@@ -7,7 +7,6 @@ import { HERO } from '../data/site.js';
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
     <div class="hero__text">
-      <p class="hero__eyebrow">{HERO.eyebrow}</p>
       <h1 id="hero-title" class="hero__title">
         {HERO.title.map((line) => <span>{line}</span>)}
       </h1>
@@ -44,17 +43,7 @@ import { HERO } from '../data/site.js';
     display: grid;
     gap: 44px;
   }
-  .hero__eyebrow {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    background: var(--accent-bg);
-    color: var(--accent-text);
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
   .hero__title {
-    margin-top: 20px;
     font-size: clamp(2.375rem, 11vw, 4rem);
     line-height: 1.2;
     font-weight: 800;
