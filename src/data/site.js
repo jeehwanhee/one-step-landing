@@ -133,10 +133,10 @@ export const HELP = {
   ],
   // TODO(확인 필요): 공식 출처에서 최신 기관명·전화번호를 확인한 뒤 verified: true로 바꾸세요.
   //   verified: false인 항목은 화면에 표시되지 않습니다.
-  //   확인 후보: 자살예방상담전화, 정신건강위기상담전화, 보건복지상담센터, 청년미래센터
+  //   확인 후보: 자살예방상담전화, 보건복지상담센터, 청년미래센터
   contacts: [
+    { name: '정신건강위기상담전화', phone: '1577-0199', note: '365일 24시간', verified: true },
     { name: '자살예방상담전화', phone: 'TODO', note: '24시간', verified: false },
-    { name: '정신건강위기상담전화', phone: 'TODO', note: '24시간', verified: false },
     { name: '보건복지상담센터', phone: 'TODO', note: '', verified: false },
     { name: '청년미래센터', phone: 'TODO', note: '', verified: false },
   ],
