@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import QuestCards from '../components/QuestCards.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Park from '../components/Park.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { HERO } from '../data/site.js';
+---
+
+<BaseLayout
+  path="/"
+  withAppSchema
+  preloadImage={{ src: HERO.image.src, srcset: HERO.image.srcset, sizes: HERO.image.sizes }}
+>
+  <Hero />
+  <QuestCards />
+  <HowItWorks />
+  <Park />
+  <ClosingCta />
+</BaseLayout>

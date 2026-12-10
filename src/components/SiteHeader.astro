@@ -1,0 +1,46 @@
+---
+import { SITE, LINKS } from '../data/site.js';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label={`${SITE.appName} 홈`}>
+      <img src="/img/icon-512.png" alt="" width="32" height="32" />
+      <span>{SITE.appName}</span>
+    </a>
+    <a class="header-link" href={LINKS.playStore} rel="noopener">앱 받기</a>
+  </div>
+</header>
+
+<style>
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+  .brand img {
+    border-radius: 9px;
+  }
+  .header-link {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .header-link:hover {
+    border-color: var(--accent);
+  }
+</style>

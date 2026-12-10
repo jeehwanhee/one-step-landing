@@ -1,0 +1,59 @@
+---
+import { LINKS } from '../data/site.js';
+
+interface Props {
+  label: string;
+  size?: 'md' | 'lg';
+}
+
+const { label, size = 'lg' } = Astro.props;
+---
+
+<a class:list={['play-btn', `play-btn--${size}`]} href={LINKS.playStore} rel="noopener">
+  <svg class="play-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M5 3.5v17a.8.8 0 0 0 1.2.7l14.6-8.5a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5Z" fill="currentColor"></path>
+  </svg>
+  <span>{label}</span>
+</a>
+
+<style>
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: var(--radius-pill);
+    background: var(--text);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    /* 앱의 납작한 그림자 버튼 느낌 */
+    box-shadow: 0 4px 0 #14110f;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .play-btn:hover {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 #14110f;
+  }
+  .play-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #14110f;
+  }
+  .play-btn--md {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 0.9375rem;
+    box-shadow: 0 3px 0 #14110f;
+  }
+  .play-btn__icon {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+  }
+  .play-btn--md .play-btn__icon {
+    width: 14px;
+    height: 14px;
+  }
+</style>

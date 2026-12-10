@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE, LINKS, OPERATOR, APP_INFO } from '../data/site.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 사이트 루트 기준 경로. 예: '/', '/privacy' */
+  path?: string;
+  /** 첫 화면 이미지 미리 불러오기 (랜딩에서만) */
+  preloadImage?: { src: string; srcset: string; sizes: string };
+  withAppSchema?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  path = '/',
+  preloadImage,
+  withAppSchema = false,
+} = Astro.props;
+
+const canonical = new URL(path, SITE.url).href;
+const ogImage = new URL(SITE.ogImage, SITE.url).href;
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE.appName,
+  alternateName: ['한걸음', '한걸음 앱', 'One Step'],
+  description: SITE.description,
+  url: SITE.url,
+  image: new URL('/img/icon-512.png', SITE.url).href,
+  operatingSystem: APP_INFO.platform,
+  applicationCategory: APP_INFO.category,
+  inLanguage: 'ko',
+  downloadUrl: LINKS.playStore,
+  installUrl: LINKS.playStore,
+  offers: { '@type': 'Offer', price: APP_INFO.price, priceCurrency: 'KRW' },
+  publisher: { '@type': 'Organization', name: OPERATOR.name, email: LINKS.email },
+};
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#F7F4EE" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph (카카오톡·스레드 공유 미리보기) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.appName} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- 글꼴: Pretendard (dynamic subset). 불러오지 못하면 Noto Sans KR → 시스템 글꼴 -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      crossorigin
+    />
+
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage.src}
+          imagesrcset={preloadImage.srcset}
+          imagesizes={preloadImage.sizes}
+          fetchpriority="high"
+        />
+      )
+    }
+
+    {withAppSchema && <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

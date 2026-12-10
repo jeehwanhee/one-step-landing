@@ -1,0 +1,167 @@
+---
+import { PARK } from '../data/site.js';
+
+const SCALE = 4; // 픽셀 스프라이트 확대 배율
+const POSITIONS = ['park__spot--chick', 'park__spot--bird', 'park__spot--dog'];
+---
+
+<section class="section" aria-labelledby="park-title">
+  <div class="container park-section">
+    <div class="park-section__text">
+      <h2 id="park-title" class="section-title">{PARK.title}</h2>
+      <p class="section-desc">
+        {PARK.description.map((line) => <span class="line">{line}</span>)}
+      </p>
+    </div>
+
+    <div class="park" data-park>
+      <div class="park__fence" aria-hidden="true"></div>
+      {
+        PARK.animals.map((animal, i) => (
+          <div class:list={['park__spot', POSITIONS[i]]}>
+            <p class="park__bubble" data-bubble hidden={i !== 0}>
+              {animal.lines[0]}
+            </p>
+            <button
+              type="button"
+              class="park__animal"
+              data-animal={animal.name}
+              data-lines={JSON.stringify(animal.lines)}
+              aria-label={`${animal.name}에게 말 걸기`}
+            >
+              <img
+                class="pixel"
+                src={animal.src}
+                width={animal.width * SCALE}
+                height={animal.height * SCALE}
+                alt=""
+                loading="lazy"
+              />
+            </button>
+          </div>
+        ))
+      }
+      <p class="park__hint" aria-hidden="true">{PARK.hint}</p>
+      <p class="sr-only" aria-live="polite" data-park-live></p>
+    </div>
+  </div>
+</section>
+
+<script is:inline src="/js/park.js" defer></script>
+
+<style>
+  .park-section {
+    display: grid;
+    gap: 32px;
+  }
+  .line {
+    display: block;
+  }
+  .park {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    /* 앱 공원 배경색: 하늘 → 먼 잔디 → 가까운 잔디 */
+    background: linear-gradient(
+      to bottom,
+      #97bfe0 0 42%,
+      #6eb04a 42% 52%,
+      #55a03a 52% 66%,
+      #45822d 66% 100%
+    );
+  }
+  .park__fence {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56%;
+    height: 22px;
+    background:
+      linear-gradient(#d6b77f, #d6b77f) 0 5px / 100% 3px no-repeat,
+      linear-gradient(#d6b77f, #d6b77f) 0 14px / 100% 3px no-repeat,
+      repeating-linear-gradient(to right, #d6b77f 0 7px, transparent 7px 36px);
+  }
+  .park__spot {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .park__spot--chick {
+    left: 12%;
+    bottom: 10%;
+  }
+  .park__spot--bird {
+    right: 14%;
+    top: 7%;
+  }
+  .park__spot--dog {
+    right: 12%;
+    bottom: 8%;
+  }
+  .park__animal {
+    padding: 6px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: transform 0.15s ease;
+  }
+  .park__animal:hover {
+    transform: translateY(-3px);
+  }
+  .park__animal:focus-visible {
+    outline-color: #fff;
+  }
+  .park__animal img {
+    width: auto;
+    height: clamp(52px, 14vw, 92px);
+  }
+  .park__bubble {
+    position: relative;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    max-width: 190px;
+    background: #fff;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+  }
+  .park__bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .park__bubble[hidden] {
+    display: none;
+  }
+  .park__hint {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  @media (min-width: 900px) {
+    .park-section {
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: center;
+      gap: 64px;
+    }
+    .park-section__text {
+      order: 2;
+    }
+  }
+</style>

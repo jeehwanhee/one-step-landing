@@ -1,0 +1,70 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '../data/site.js';
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout
+  title={`${frontmatter.title} | ${SITE.appName}`}
+  description={frontmatter.description}
+  path={frontmatter.path}
+>
+  <article class="container policy">
+    <h1 class="policy__title">{frontmatter.title}</h1>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .policy {
+    max-width: 760px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .policy__title {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .policy :global(h2) {
+    margin: 36px 0 8px;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .policy :global(h3) {
+    margin: 28px 0 6px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .policy :global(p),
+  .policy :global(ol),
+  .policy :global(ul) {
+    margin: 0 0 12px;
+  }
+  .policy :global(ol),
+  .policy :global(ul) {
+    padding-left: 1.4em;
+  }
+  .policy :global(li + li) {
+    margin-top: 4px;
+  }
+  .policy :global(a) {
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+  }
+  .policy :global(details) {
+    margin-top: 48px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+  }
+  .policy :global(summary) {
+    cursor: pointer;
+    font-weight: 700;
+  }
+</style>

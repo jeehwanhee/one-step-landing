@@ -1,0 +1,122 @@
+---
+import PlayButton from './PlayButton.astro';
+import { HERO } from '../data/site.js';
+
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="hero__eyebrow">{HERO.eyebrow}</p>
+      <h1 id="hero-title" class="hero__title">
+        {HERO.title.map((line) => <span>{line}</span>)}
+      </h1>
+      <p class="hero__desc">
+        {HERO.description.map((line) => <span>{line}</span>)}
+      </p>
+      <div class="hero__cta">
+        <PlayButton label={HERO.ctaLabel} />
+        <p class="hero__note">{HERO.ctaNote}</p>
+      </div>
+    </div>
+
+    <figure class="hero__visual">
+      <img
+        src={HERO.image.src}
+        srcset={HERO.image.srcset}
+        sizes={HERO.image.sizes}
+        width={HERO.image.width}
+        height={HERO.image.height}
+        alt={HERO.image.alt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 28px 0 0;
+  }
+  .hero__inner {
+    display: grid;
+    gap: 44px;
+  }
+  .hero__eyebrow {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .hero__title {
+    margin-top: 20px;
+    font-size: clamp(2.375rem, 11vw, 4rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .hero__title span,
+  .hero__desc span {
+    display: block;
+  }
+  .hero__title span:last-child {
+    /* 두 번째 줄 아래 포인트 밑줄 */
+    width: fit-content;
+    background: linear-gradient(transparent 68%, var(--accent-bg) 68%, var(--accent-bg) 94%, transparent 94%);
+  }
+  .hero__desc {
+    margin-top: 20px;
+    color: var(--text-sub);
+    font-size: 1.0625rem;
+  }
+  .hero__cta {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+  .hero__note {
+    color: var(--text-sub);
+    font-size: 0.9375rem;
+  }
+  .hero__visual {
+    margin: 0 auto;
+    width: min(82vw, 400px);
+    position: relative;
+  }
+  .hero__visual::before {
+    /* 뒤에 깔린 포인트 카드: 살짝 겹쳐 깊이감 */
+    content: '';
+    position: absolute;
+    inset: 18px -14px -14px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+  }
+  .hero__visual img {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 0 var(--border), 0 18px 40px -24px rgba(45, 41, 37, 0.35);
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding-top: 56px;
+    }
+    .hero__inner {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 64px;
+    }
+    .hero__desc {
+      font-size: 1.1875rem;
+    }
+  }
+</style>
