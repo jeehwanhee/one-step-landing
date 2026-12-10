@@ -7,7 +7,7 @@ export const SITE = {
   url: 'https://onestep.jeehwanhee.com',
   appName: '한걸음,',
   // 검색어 "한걸음 앱"에 맞춘 제목/설명
-  title: '한걸음, - 오늘의 작은 목표',
+  title: '한걸음, - 하루 하나, 작은 일상 퀘스트 앱',
   description:
     '한걸음 앱은 무기력하거나 생활이 흐트러진 날, 물 한 잔·창문 열기처럼 오늘 할 수 있는 작은 일상 퀘스트 하나를 건네는 안드로이드 앱이에요. 퀘스트를 하면 픽셀 동물 공원이 조금씩 채워져요.',
   ogImage: '/img/og.png',
