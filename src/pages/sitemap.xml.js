@@ -1,7 +1,8 @@
 import { SITE } from '../data/site.js';
 
 // 페이지를 추가하면 여기에도 경로를 추가하세요.
-const PAGES = ['/', '/privacy'];
+// 이전 버전 약관(/terms/2026-...)은 noindex라 넣지 않습니다.
+const PAGES = ['/', '/terms', '/privacy', '/account-deletion', '/legal'];
 
 /** @returns {Response} */
 export function GET() {

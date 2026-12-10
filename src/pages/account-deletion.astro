@@ -1,0 +1,33 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { LINKS } from '../data/site.js';
+---
+
+<LegalLayout
+  title="계정 삭제 방법"
+  description="한걸음, 앱에서 계정과 관련 데이터를 삭제하는 방법입니다."
+  path="/account-deletion"
+>
+  <p>앱에서 계정 및 관련 데이터를 삭제하려면 아래 단계를 따라주세요.</p>
+
+  <h2>계정 삭제 단계</h2>
+  <ol>
+    <li>oneStep 앱을 실행합니다</li>
+    <li>메인 화면 우상단의 메뉴(☰) 버튼을 누릅니다</li>
+    <li>설정 화면에서 계정 탈퇴를 누릅니다</li>
+    <li>확인 팝업에서 탈퇴하기를 누릅니다</li>
+  </ol>
+
+  <h2>삭제되는 데이터</h2>
+  <ul>
+    <li>프로필 정보 (닉네임, 나이, 성별)</li>
+    <li>퀘스트 수행 이력 전체</li>
+    <li>티어 및 경험치 데이터</li>
+    <li>고립도 측정 데이터</li>
+    <li>Google 로그인 계정 연동 정보</li>
+  </ul>
+
+  <p>추가 보관 기간: 없음. 탈퇴 즉시 모든 데이터가 Firebase에서 완전히 삭제되며 복구할 수 없습니다.</p>
+
+  <p>앱을 쓸 수 없는 경우 <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>로 요청해 주세요.</p>
+</LegalLayout>

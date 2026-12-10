@@ -1,0 +1,121 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, noindex = false } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${SITE.appName}`} description={description} path={path} noindex={noindex}>
+  <article class="container legal">
+    <h1 class="legal__title">{title}</h1>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    max-width: 760px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .legal__title {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .legal :global(h2) {
+    margin: 40px 0 8px;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  .legal :global(h3) {
+    margin: 28px 0 6px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .legal :global(h2 + h3) {
+    margin-top: 16px;
+  }
+  .legal :global(p),
+  .legal :global(ol),
+  .legal :global(ul) {
+    margin: 0 0 12px;
+  }
+  .legal :global(ol),
+  .legal :global(ul) {
+    padding-left: 1.4em;
+  }
+  .legal :global(li + li) {
+    margin-top: 4px;
+  }
+  .legal :global(a) {
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+  }
+  .legal :global(.legal-notice) {
+    margin-bottom: 28px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--accent-bg);
+    font-weight: 600;
+  }
+  .legal :global(.legal-versions) {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .legal :global(.legal-versions__title) {
+    margin: 0 0 12px;
+    font-size: 0.9375rem;
+    color: var(--text-sub);
+  }
+  .legal :global(.legal-versions ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .legal :global(.legal-versions li + li) {
+    margin-top: 0;
+  }
+  .legal :global(.legal-versions a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .legal :global(.legal-versions a:hover) {
+    border-color: var(--accent);
+  }
+  .legal :global(.legal-versions a[aria-current='page']) {
+    border-color: var(--text);
+    font-weight: 700;
+  }
+  .legal :global(.legal-versions__tag) {
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+</style>

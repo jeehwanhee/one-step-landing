@@ -14,6 +14,8 @@ interface Props {
   /** 첫 화면 이미지 미리 불러오기 (랜딩에서만) */
   preloadImage?: { src: string; srcset: string; sizes: string };
   withAppSchema?: boolean;
+  /** 검색에 노출하지 않음 (이전 버전 약관 등) */
+  noindex?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   path = '/',
   preloadImage,
   withAppSchema = false,
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(path, SITE.url).href;
@@ -53,6 +56,7 @@ const appSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#F7F4EE" />
     <meta name="format-detection" content="telephone=no" />
 

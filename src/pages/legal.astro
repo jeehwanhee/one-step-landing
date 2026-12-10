@@ -1,0 +1,49 @@
+---
+// 앱 설정의 "이용약관 및 개인정보 처리방침" 메뉴가 여는 모음 페이지
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { LINKS } from '../data/site.js';
+
+const ITEMS = [
+  { href: LINKS.terms, label: '이용약관' },
+  { href: LINKS.privacy, label: '개인정보 처리방침' },
+  { href: LINKS.accountDeletion, label: '계정 삭제 방법' },
+];
+---
+
+<LegalLayout title="약관 및 정책" description="한걸음, 앱의 이용약관, 개인정보 처리방침, 계정 삭제 방법입니다." path="/legal">
+  <ul class="legal-hub" role="list">
+    {
+      ITEMS.map((item) => (
+        <li>
+          <a class="card legal-hub__link" href={item.href}>
+            <span>{item.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</LegalLayout>
+
+<style>
+  .legal-hub {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .legal-hub__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 64px;
+    padding: 0 22px;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .legal-hub__link:hover {
+    border-color: var(--accent);
+  }
+</style>

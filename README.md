@@ -7,11 +7,21 @@
 | 바꾸고 싶은 것 | 파일 |
 |---|---|
 | 문구·링크·SEO 제목/설명·도움 기관 연락처 | `src/data/site.js` |
-| 개인정보처리방침 본문 | `src/pages/privacy.md` |
+| 이용약관·개인정보처리방침 (버전별) | `src/content/legal/terms/`, `src/content/legal/privacy/` |
+| 계정 삭제 방법 | `src/pages/account-deletion.astro` |
 | 색·여백·글꼴 | `src/styles/global.css` (맨 위 토큰) |
 | 섹션 순서 | `src/pages/index.astro` |
 | 공원 동물 대사 상호작용 | `public/js/park.js` |
 | 이미지 | `public/img/` |
+
+## 약관·방침 버전 관리
+
+- 파일 하나가 한 버전이에요: `src/content/legal/<terms|privacy>/<시행일>.md`
+- `/terms`, `/privacy`는 시행일이 가장 늦은 버전을 보여주고, 이전 버전은 `/terms/2026-04-22`처럼 열려요.
+  각 페이지 맨 아래 시행일 버튼으로 버전을 오갈 수 있어요. (이전 버전 페이지는 검색에 노출되지 않음)
+- **새 버전 공개하기:** `next.md`(초안, `draft: true`라 사이트에 안 나옴)를 시행일 이름(예: `2026-12-20.md`)으로 바꾸고,
+  `effective`에 같은 날짜를 넣고, `draft` 줄과 위쪽 `#` 주석을 지우고, 본문 마지막 시행일 문장을 고친 뒤 push.
+- 앱이 여는 주소: 가입 화면 → `/terms`, `/privacy` / 설정 → `/legal` / Play Console 계정 삭제 URL → `/account-deletion`
 
 ## 로컬 실행
 

@@ -1,0 +1,76 @@
+---
+// /terms, /privacy → 최신 버전 / /terms/2026-04-22 → 해당 시행일 버전
+import { render } from 'astro:content';
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import {
+  LEGAL_DOCS,
+  formatDate,
+  getPublishedVersions,
+  type LegalDocId,
+  type LegalEntry,
+} from '../../data/legal';
+
+export async function getStaticPaths() {
+  const docs = Object.keys(LEGAL_DOCS) as LegalDocId[];
+  const paths = await Promise.all(
+    docs.map(async (doc) => {
+      const versions = await getPublishedVersions(doc);
+      if (versions.length === 0) throw new Error(`${doc}: 공개된 버전이 없습니다`);
+      const latest = { params: { doc, version: undefined }, props: { doc, entry: versions[0], versions } };
+      const each = versions.map((entry) => ({
+        params: { doc, version: entry.data.effective },
+        props: { doc, entry, versions },
+      }));
+      return [latest, ...each];
+    }),
+  );
+  return paths.flat();
+}
+
+interface Props {
+  doc: LegalDocId;
+  entry: LegalEntry;
+  versions: LegalEntry[];
+}
+
+const { doc, entry, versions } = Astro.props;
+const { Content } = await render(entry);
+const meta = LEGAL_DOCS[doc];
+const isLatest = entry.id === versions[0].id;
+const isVersionUrl = Astro.params.version !== undefined;
+const path = isVersionUrl ? `/${doc}/${entry.data.effective}` : `/${doc}`;
+const title = isLatest ? meta.title : `${meta.title} (${formatDate(entry.data.effective)} 시행)`;
+---
+
+<LegalLayout title={title} description={meta.description} path={path} noindex={isVersionUrl}>
+  {
+    !isLatest && (
+      <p class="legal-notice" role="note">
+        {formatDate(entry.data.effective)}부터 시행된 이전 버전이에요.{' '}
+        <a href={`/${doc}`}>현재 버전 보기</a>
+      </p>
+    )
+  }
+
+  <Content />
+
+  <nav class="legal-versions" aria-label={`${meta.title} 버전`}>
+    <h2 class="legal-versions__title">시행일</h2>
+    <ul role="list">
+      {
+        versions.map((v, i) => {
+          const isCurrent = v.id === entry.id;
+          const href = i === 0 ? `/${doc}` : `/${doc}/${v.data.effective}`;
+          return (
+            <li>
+              <a href={href} aria-current={isCurrent ? 'page' : undefined}>
+                {formatDate(v.data.effective)}
+                {i === 0 && <span class="legal-versions__tag">현재</span>}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</LegalLayout>

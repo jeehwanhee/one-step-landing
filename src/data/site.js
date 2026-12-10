@@ -19,6 +19,9 @@ export const LINKS = {
   playStore: 'https://play.google.com/store/apps/details?id=com.jeepark.onestep',
   email: 'jeehwanhee@gmail.com',
   privacy: '/privacy',
+  terms: '/terms',
+  accountDeletion: '/account-deletion',
+  legal: '/legal',
 };
 
 export const OPERATOR = {

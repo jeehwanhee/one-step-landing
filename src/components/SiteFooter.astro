@@ -37,7 +37,11 @@ const contacts = HELP.contacts.filter((c) => c.verified);
         </div>
       </dl>
       <nav aria-label="바닥글">
-        <a class="footer-link" href={LINKS.privacy}>개인정보처리방침</a>
+        <ul class="footer-links" role="list">
+          <li><a class="footer-link" href={LINKS.terms}>이용약관</a></li>
+          <li><a class="footer-link footer-link--strong" href={LINKS.privacy}>개인정보처리방침</a></li>
+          <li><a class="footer-link" href={LINKS.accountDeletion}>계정 삭제</a></li>
+        </ul>
       </nav>
     </div>
     <p class="copyright">© {OPERATOR.since} {OPERATOR.name} · {SITE.appName}</p>
@@ -99,9 +103,20 @@ const contacts = HELP.contacts.filter((c) => c.verified);
   .footer-info dd {
     margin: 0;
   }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
   .footer-link {
-    font-weight: 600;
     text-underline-offset: 3px;
+  }
+  /* 개인정보처리방침은 법적으로 눈에 띄게 표시 */
+  .footer-link--strong {
+    font-weight: 700;
   }
   .copyright {
     margin-top: 28px;
